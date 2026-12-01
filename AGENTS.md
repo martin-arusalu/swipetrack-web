@@ -14,7 +14,12 @@ no package manager.
 - `blog/vX-Y-Z/index.html`: one page per release (version dots become dashes). Each has its own
   `<title>`, meta description, canonical, Open Graph/Twitter tags, `BlogPosting` JSON-LD, and links to
   the newer and older posts. Pages in subfolders use root-absolute paths (`/css/styles.css`).
-- `img/og/vX-Y-Z.jpg`: 1200x630 share image per post (logo, version and title on the left, the
+- `blog/<slug>/index.html` guides (`how-the-league-works`, `how-seasons-work`, `how-race-events-work`,
+  `trackbits-and-the-shop`): evergreen how-to pages with a "Guide" badge instead of a version. They sit
+  in a Guides row above the release notes in `blog.html` and link to each other at the bottom. Their
+  graphics are plain HTML styled by the `.g-*` rules at the end of `css/styles.css`; keep their numbers
+  in step with the swipetrack-api tables (league points, divisions, prizes, shop prices).
+- `img/og/vX-Y-Z.jpg` (and `img/og/<guide slug>.jpg`): 1200x630 share image per post (logo, version and title on the left, the
   post's stadium on the right).
 - `sitemap.xml`, `robots.txt`: list every page, including each blog post.
 - `privacy.html`, `terms.html`, `support.html`: legal and support pages.

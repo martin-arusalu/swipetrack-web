@@ -663,3 +663,265 @@ footer {
 .post-nav-card:hover { border-color: var(--brand); }
 .post-nav-label { font-size: 0.85rem; font-weight: 700; color: var(--text-mute); }
 .post-nav-title { color: var(--text); font-weight: 700; line-height: 1.35; }
+
+/* ============================================================
+   GUIDES (blog/how-*, blog/trackbits-and-the-shop)
+   Graphics are plain HTML/CSS that mirror the game's UI.
+   ============================================================ */
+.blog-version.guide { background: var(--raised); color: var(--gold); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent); }
+.guide { font-size: 1.04rem; }
+.guide > p, .guide .g-copy p { color: var(--text-dim); line-height: 1.7; }
+.guide h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); margin: 64px 0 14px; color: var(--text); }
+.guide h2 .g-num { color: var(--gold); margin-right: 10px; }
+.guide strong { color: var(--text); }
+.guide a:not(.btn):not(.post-nav-card):not(.g-guide) { color: var(--brand); border-bottom: 1px solid rgba(248, 142, 20, 0.35); }
+.g-small { font-size: 0.88rem; color: var(--text-mute); }
+
+/* TrackBits coin, like the game's icon--trackbits */
+.tb { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; color: var(--text); white-space: nowrap; }
+.tb::before {
+  content: 'T'; display: inline-flex; align-items: center; justify-content: center;
+  width: 1.15em; height: 1.15em; border-radius: 50%;
+  border: 2px solid var(--gold); color: var(--gold);
+  font-size: 0.78em; font-weight: 800; line-height: 1;
+}
+
+/* Intro: copy beside the real screenshot */
+.g-intro { display: grid; grid-template-columns: 1fr 260px; gap: 40px; align-items: center; margin: 8px 0 24px; }
+.g-intro .phone { max-width: 260px; justify-self: center; }
+@media (max-width: 720px) { .g-intro { grid-template-columns: 1fr; } .g-intro .phone { max-width: 240px; } }
+
+/* Key facts */
+.g-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0; }
+.g-fact { padding: 18px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line-soft); }
+.g-fact b { display: block; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--accent, var(--gold)); }
+.g-fact span { display: block; margin-top: 8px; font-size: 0.9rem; color: var(--text-dim); line-height: 1.4; }
+@media (max-width: 560px) { .g-facts { grid-template-columns: 1fr; } }
+
+/* A panel that holds a graphic */
+.g-panel { margin: 24px 0; padding: 24px; border-radius: var(--radius-lg); background: var(--card); border: 1px solid var(--line-soft); }
+.g-panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+.g-eyebrow { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--attr-fatigue); }
+.g-panel-head .g-small { text-align: right; }
+@media (max-width: 560px) { .g-panel { padding: 18px; } }
+
+/* Annotated screenshot: numbered pins on the phone, a legend beside it */
+.g-annot { display: grid; grid-template-columns: 250px 1fr; gap: 32px; align-items: start; margin: 28px 0; }
+.g-annot .phone { max-width: 250px; overflow: visible; }
+.g-annot .phone img { border-radius: 38px; }
+.g-pin {
+  position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--gold); color: var(--on-accent); font-size: 0.82rem; font-weight: 800;
+  box-shadow: 0 0 0 4px rgba(255, 200, 30, 0.25), 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+.g-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: pin; }
+.g-legend li { position: relative; padding-left: 40px; color: var(--text-dim); line-height: 1.55; }
+.g-legend li::before {
+  counter-increment: pin; content: counter(pin);
+  position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--gold); color: var(--on-accent); font-size: 0.82rem; font-weight: 800;
+}
+.g-legend b { color: var(--text); }
+@media (max-width: 720px) { .g-annot { grid-template-columns: 1fr; } .g-annot .phone { margin: 0 auto; max-width: 240px; } }
+
+/* Distance bars (league points per race) */
+.g-bars { display: grid; gap: 9px; }
+.g-bar { display: grid; grid-template-columns: 64px 1fr 74px; align-items: center; gap: 12px; }
+.g-bar > span:first-child { font-weight: 800; color: var(--accent); }
+.g-bar-track { height: 14px; border-radius: 99px; background: var(--raised); overflow: hidden; }
+.g-bar-fill { height: 100%; width: var(--w); min-width: 6px; border-radius: 99px; background: var(--accent); }
+.g-bar > span:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Points calculator */
+.g-calc { display: grid; gap: 16px; }
+.g-calc-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.g-calc-label { width: 100%; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-mute); }
+.g-chip {
+  padding: 8px 14px; border-radius: 99px; font-size: 0.95rem; font-weight: 700;
+  color: var(--text); box-shadow: inset 0 0 0 2px var(--line);
+  transition: background 0.15s var(--ease), color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+.g-chip:hover { box-shadow: inset 0 0 0 2px var(--text-mute); }
+.g-chip[aria-pressed="true"] { background: var(--accent, var(--brand)); color: var(--on-accent); box-shadow: none; }
+.g-receipt { margin-top: 6px; padding: 18px 20px; border-radius: var(--radius); background: var(--ground-2); border: 1px dashed var(--line); }
+.g-receipt div { display: flex; justify-content: space-between; padding: 5px 0; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.g-receipt div b { color: var(--text); }
+.g-receipt .total { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--text); font-weight: 800; font-size: 1.2rem; }
+.g-receipt .total b { color: var(--gold); font-size: 1.6rem; letter-spacing: -0.02em; }
+
+/* Division ladder: stacked zone bars per division */
+.g-divs { display: grid; gap: 14px; }
+.g-div { display: grid; grid-template-columns: 54px 1fr; gap: 14px; align-items: center; }
+.g-div-name { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; color: var(--div); }
+.g-zones { display: flex; height: 46px; border-radius: 14px; overflow: hidden; gap: 3px; }
+.g-zone { flex: var(--p) 1 0; display: flex; flex-direction: column; justify-content: center; padding: 0 12px; min-width: 0; font-size: 0.82rem; line-height: 1.2; }
+.g-zone b { font-size: 1rem; }
+.g-zone.up { background: color-mix(in srgb, var(--d-1500) 26%, var(--card)); color: var(--d-1500); }
+.g-zone.stay { background: var(--raised); color: var(--text-dim); }
+.g-zone.down { background: color-mix(in srgb, var(--d-400) 22%, var(--card)); color: var(--d-400); }
+.g-zone span { color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-div.d1 { --div: var(--gold); }
+.g-div.d2 { --div: var(--d-5000); }
+.g-div.d3 { --div: var(--attr-fatigue); }
+
+/* Tables (prizes) */
+.g-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.g-table th, .g-table td { padding: 12px 10px; text-align: right; border-bottom: 1px solid var(--line-soft); }
+.g-table th { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-mute); font-weight: 800; }
+.g-table th:first-child, .g-table td:first-child { text-align: left; }
+.g-table td { color: var(--text); font-weight: 700; }
+.g-table td:first-child { font-weight: 800; }
+.g-table tr:last-child td { border-bottom: none; }
+.g-table .hi { color: var(--gold); }
+
+/* Week strip: seven days */
+.g-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.g-day { padding: 12px 6px; border-radius: 12px; background: var(--raised); text-align: center; font-weight: 800; font-size: 0.9rem; color: var(--text-dim); position: relative; }
+.g-day small { display: block; font-weight: 600; font-size: 0.72rem; color: var(--text-mute); margin-top: 4px; }
+.g-day.edge { background: color-mix(in srgb, var(--gold) 18%, var(--card)); color: var(--gold); }
+
+/* Timeline (seasons) */
+.g-timeline { display: grid; grid-template-columns: var(--cols); gap: 6px; }
+.g-tl { padding: 14px; border-radius: 14px; background: var(--raised); min-height: 92px; display: flex; flex-direction: column; justify-content: space-between; }
+.g-tl b { font-size: 1.05rem; color: var(--text); }
+.g-tl span { font-size: 0.82rem; color: var(--text-dim); }
+.g-tl.now { background: color-mix(in srgb, var(--brand) 22%, var(--card)); box-shadow: inset 0 0 0 2px var(--brand); }
+.g-tl.finals { background: color-mix(in srgb, var(--gold) 22%, var(--card)); box-shadow: inset 0 0 0 2px var(--gold); }
+.g-tl.finals b { color: var(--gold); }
+.g-tl.later { background: transparent; box-shadow: inset 0 0 0 2px var(--line); }
+@media (max-width: 560px) { .g-timeline { grid-template-columns: 1fr 1fr; } }
+
+/* Steps (Finals flow) */
+.g-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.g-step { display: grid; grid-template-columns: 44px 1fr; gap: 16px; position: relative; padding-bottom: 22px; }
+.g-step:last-child { padding-bottom: 0; }
+.g-step::before { content: ''; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: var(--line); }
+.g-step:last-child::before { display: none; }
+.g-step-dot { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--raised); font-size: 1.2rem; }
+.g-step:last-child .g-step-dot { background: var(--gold); color: var(--on-accent); }
+.g-step b { display: block; color: var(--text); font-size: 1.05rem; margin-top: 2px; }
+.g-step small { display: block; color: var(--gold); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.04em; margin: 2px 0 4px; }
+.g-step p { margin: 0; font-size: 0.96rem; }
+
+/* Podium */
+.g-podium { display: grid; grid-template-columns: 1fr 1fr 1fr 1.25fr; gap: 10px; align-items: end; }
+.g-pod { border-radius: 14px 14px 6px 6px; padding: 14px 10px; text-align: center; background: var(--raised); }
+.g-pod .place { display: block; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; color: var(--text-mute); text-transform: uppercase; margin-bottom: 6px; }
+.g-pod .tb { font-size: 1.35rem; justify-content: center; }
+.g-pod.p1 { height: 170px; background: color-mix(in srgb, var(--gold) 26%, var(--card)); }
+.g-pod.p1 .place { color: var(--gold); }
+.g-pod.p2 { height: 135px; }
+.g-pod.p3 { height: 110px; }
+.g-pod.rest { height: 80px; background: transparent; box-shadow: inset 0 0 0 2px var(--line); }
+.g-pod.rest .tb { font-size: 1.1rem; }
+@media (max-width: 480px) { .g-podium { grid-template-columns: repeat(2, 1fr); } .g-pod { height: auto !important; } }
+
+/* Two-up comparison cards */
+.g-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0; }
+.g-kind { padding: 22px; border-radius: var(--radius-lg); background: var(--card); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent); }
+.g-kind .g-eyebrow { color: var(--accent); }
+.g-kind h3 { margin: 8px 0 6px; font-size: 1.5rem; color: var(--text); }
+.g-kind ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 9px; }
+.g-kind li { position: relative; padding-left: 22px; color: var(--text-dim); font-size: 0.96rem; line-height: 1.45; }
+.g-kind li::before { content: ''; position: absolute; left: 2px; top: 0.5em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.g-kind.open { --accent: var(--d-800); }
+.g-kind.challenge { --accent: var(--d-400); }
+.g-kind.final { --accent: var(--gold); }
+@media (max-width: 600px) { .g-compare { grid-template-columns: 1fr; } }
+
+/* Lanes: who you race in an event */
+.g-lanes { display: grid; gap: 4px; border-radius: 16px; overflow: hidden; background: #6b2f22; padding: 4px; }
+.g-lane { display: grid; grid-template-columns: 26px 1fr 64px; align-items: center; gap: 10px; padding: 8px 12px; background: #8f3c2b; color: #fff; font-size: 0.9rem; position: relative; }
+.g-lane > span:first-child { font-weight: 800; color: rgba(255, 255, 255, 0.6); }
+.g-lane .runner { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.g-lane .runner i { width: 14px; height: 14px; border-radius: 50%; background: var(--c, #fff); box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.25); flex: none; }
+.g-lane > span:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, 0.85); }
+.g-lane.you { background: var(--brand); color: var(--on-accent); }
+.g-lane.you > span { color: var(--on-accent) !important; }
+.g-lane .ghost { font-size: 0.72rem; font-weight: 700; padding: 1px 7px; border-radius: 99px; background: rgba(255, 255, 255, 0.16); margin-left: 4px; }
+
+/* Event schedule */
+.g-sched { list-style: none; padding: 0; margin: 0; }
+.g-sched li { display: grid; grid-template-columns: 74px 1fr auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+.g-sched li:last-child { border-bottom: none; }
+.g-date { font-weight: 800; color: var(--text); line-height: 1.1; }
+.g-date small { display: block; font-size: 0.72rem; font-weight: 700; color: var(--text-mute); letter-spacing: 0.08em; text-transform: uppercase; }
+.g-sched .name { color: var(--text); font-weight: 700; }
+.g-sched .name small { display: block; color: var(--text-mute); font-weight: 500; font-size: 0.82rem; }
+.g-tag { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); white-space: nowrap; }
+.g-tag.open { --accent: var(--d-800); }
+.g-tag.challenge { --accent: var(--d-400); }
+.g-tag.final { --accent: var(--gold); }
+.g-sched li.final-row { background: color-mix(in srgb, var(--gold) 9%, transparent); margin: 0 -12px; padding-left: 12px; padding-right: 12px; border-radius: 12px; }
+
+/* Shop shelf */
+.g-shelf-label { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-mute); margin: 18px 0 10px; }
+.g-shelf-label:first-child { margin-top: 0; }
+.g-shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.g-item { padding: 14px; border-radius: 16px; background: var(--raised); display: flex; flex-direction: column; gap: 6px; }
+.g-item b { color: var(--text); font-size: 1.02rem; }
+.g-item .owned { color: var(--text-dim); font-weight: 600; font-size: 0.9rem; }
+.g-item.pricey { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--gold) 40%, transparent); }
+@media (max-width: 520px) { .g-shelf { grid-template-columns: 1fr 1fr; } }
+
+/* Earn grid */
+.g-earn { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 24px 0; }
+.g-earn-card { padding: 20px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line-soft); }
+.g-earn-card .ico { font-size: 1.6rem; line-height: 1; }
+.g-earn-card b { display: block; color: var(--text); font-size: 1.1rem; margin: 10px 0 4px; }
+.g-earn-card p { margin: 0; font-size: 0.94rem; }
+.g-earn-card .tb { color: var(--gold); }
+@media (max-width: 560px) { .g-earn { grid-template-columns: 1fr; } }
+
+/* Achievements: progress rows */
+.g-ach { display: grid; gap: 10px; }
+.g-ach-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: center; padding: 14px 16px; border-radius: 14px; background: var(--raised); }
+.g-ach-row b { color: var(--text); }
+.g-ach-row small { display: block; color: var(--text-mute); font-size: 0.84rem; }
+.g-ach-row .tb { color: var(--gold); }
+
+/* Budget: what the welcome gift buys */
+.g-budget { display: flex; height: 54px; border-radius: 14px; overflow: hidden; gap: 3px; margin: 8px 0 10px; }
+.g-budget div { flex: var(--p) 1 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.88rem; color: var(--on-accent); padding: 0 6px; text-align: center; line-height: 1.15; }
+.g-budget .b1 { background: var(--d-3000); }
+.g-budget .b2 { background: var(--d-10000); }
+.g-budget .b3 { background: var(--d-100); }
+
+/* Coming soon card */
+.g-soon {
+  margin: 28px 0; padding: 28px; border-radius: var(--radius-lg);
+  background: radial-gradient(500px 220px at 90% 0%, rgba(124, 92, 230, 0.35), transparent 70%), var(--card);
+  box-shadow: inset 0 0 0 2px rgba(124, 92, 230, 0.55);
+}
+.g-soon .g-eyebrow { color: #B9A6FF; }
+.g-soon h3 { margin: 8px 0 8px; font-size: 1.5rem; color: var(--text); }
+.g-soon p { margin: 0; }
+
+/* Callout */
+.g-note { margin: 22px 0; padding: 16px 18px; border-radius: var(--radius); background: color-mix(in srgb, var(--brand) 10%, var(--card)); border-left: 4px solid var(--brand); color: var(--text-dim); font-size: 0.98rem; }
+.g-note b { color: var(--text); }
+
+/* Guides row on blog.html and "more guides" at the end of each guide */
+.g-guides { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0 0 48px; }
+.g-guide {
+  display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: var(--radius);
+  background: var(--card); border: 1px solid var(--line-soft); transition: border-color 0.2s, transform 0.2s var(--ease);
+}
+.g-guide:hover { border-color: var(--gold); transform: translateY(-2px); }
+.g-guide .ico { font-size: 1.5rem; line-height: 1; }
+.g-guide b { color: var(--text); font-size: 1.08rem; margin-top: 6px; }
+.g-guide span { color: var(--text-dim); font-size: 0.92rem; line-height: 1.45; }
+.g-guide[aria-current="page"] { border-color: var(--gold); opacity: 0.6; pointer-events: none; }
+@media (max-width: 560px) { .g-guides { grid-template-columns: 1fr; } }
+.g-section-title { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin: 0 0 16px; display: flex; align-items: center; gap: 0.55rem; }
+.g-section-title .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+/* On phones the annotated screenshot further down is enough */
+@media (max-width: 720px) { .g-intro .phone { display: none; } }
+.g-fact b .tb { display: inline-flex; margin: 0; font-size: inherit; color: inherit; gap: 8px; }
+@media (max-width: 480px) {
+  .g-table th, .g-table td { padding: 10px 4px; font-size: 0.9rem; }
+  .g-table th { font-size: 0.66rem; letter-spacing: 0.04em; }
+}
