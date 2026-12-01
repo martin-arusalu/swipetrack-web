@@ -15,10 +15,12 @@ no package manager.
   `<title>`, meta description, canonical, Open Graph/Twitter tags, `BlogPosting` JSON-LD, and links to
   the newer and older posts. Pages in subfolders use root-absolute paths (`/css/styles.css`).
 - `blog/<slug>/index.html` guides (`how-the-league-works`, `how-seasons-work`, `how-race-events-work`,
-  `trackbits-and-the-shop`): evergreen how-to pages with a "Guide" badge instead of a version. They sit
-  in a Guides row above the release notes in `blog.html` and link to each other at the bottom. Their
-  graphics are plain HTML styled by the `.g-*` rules at the end of `css/styles.css`; keep their numbers
-  in step with the swipetrack-api tables (league points, divisions, prizes, shop prices).
+  `trackbits-and-the-shop`): evergreen how-to pages with a full-bleed stadium hero, styled by
+  `css/guides.css` (loaded after `styles.css`). Look: athletics TV graphics on the game's dark ground,
+  one distance colour per guide, real game art only (`img/guides` hero crops of the stadium renders,
+  `img/kit` shop renders, `img/tb` coin art, `img/flags`). Example boards use made-up runner names.
+  `blog.html` lists them as four "lanes" above the release notes. Keep their numbers in step with the
+  swipetrack-api tables (league points, divisions, prizes, shop prices, event calendar).
 - `img/og/vX-Y-Z.jpg` (and `img/og/<guide slug>.jpg`): 1200x630 share image per post (logo, version and title on the left, the
   post's stadium on the right).
 - `sitemap.xml`, `robots.txt`: list every page, including each blog post.
