@@ -67,7 +67,7 @@
 @media (max-width: 860px) { .split2 { grid-template-columns: 1fr; gap: 36px; } }
 
 /* TrackBits coin: the game's coin art */
-.coin { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -0.16em; background: url('../img/tb/coin.webp') center / contain no-repeat; }
+.coin { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -0.16em; background: url('../img/tb/coin.svg') center / contain no-repeat; }
 .tb-v { white-space: nowrap; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
 
 /* ----- real screenshot with pins ----- */
