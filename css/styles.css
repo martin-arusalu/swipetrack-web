@@ -379,6 +379,8 @@ section { position: relative; z-index: 2; padding: 112px 0; }
 }
 .stadium.wide { grid-column: 1 / -1; aspect-ratio: 3 / 1; }
 .stadium.wide img { object-position: center 60%; }
+.stadium.half { grid-column: span 2; aspect-ratio: 3 / 2; }
+.stadium.half img { object-position: center 55%; }
 @media (max-width: 900px) {
   .stadiums { grid-template-columns: repeat(2, 1fr); }
   .stadium.wide { aspect-ratio: 3 / 2; }
@@ -405,6 +407,20 @@ section { position: relative; z-index: 2; padding: 112px 0; }
 .stat-row span { font-size: 0.9rem; color: var(--text-dim); margin-top: 6px; }
 
 .gold { --accent: var(--gold); }
+
+/* League / Season / Events rows under the results stats */
+.compete-list { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; max-width: 460px; }
+.compete-list a {
+  display: grid; grid-template-columns: 92px 1fr auto; align-items: center; gap: 14px;
+  padding: 14px 18px; border-radius: var(--radius);
+  background: var(--card); border: 1px solid var(--line-soft); border-left: 4px solid var(--accent);
+  color: inherit; text-decoration: none; transition: border-color .2s, transform .2s;
+}
+.compete-list a:hover { border-color: var(--accent); transform: translateX(4px); }
+.compete-list b { font-weight: 800; color: var(--accent); letter-spacing: -0.01em; }
+.compete-list span { font-size: 0.92rem; color: var(--text-dim); }
+.compete-list i { font-style: normal; color: var(--accent); font-weight: 700; }
+@media (max-width: 520px) { .compete-list a { grid-template-columns: 1fr auto; } .compete-list span { grid-column: 1; } .compete-list i { grid-row: 1 / span 2; grid-column: 2; } }
 
 .streak-ladder { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 10px; max-width: 420px; }
 .streak-ladder li {

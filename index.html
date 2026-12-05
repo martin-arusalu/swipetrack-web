@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>SwipeTrack: Swipe to run. Race 100m to 10,000m.</title>
-  <meta name="description" content="SwipeTrack is a track-running game for iPhone and Android. Swipe left, swipe right to run, race rivals from 100m to 10,000m, level up and climb the world rankings." />
+  <meta name="description" content="SwipeTrack is a track-running game for iPhone, iPad and Android. Swipe left, swipe right to run, race rivals from 100m to 10,000m, climb the weekly League and race real players in weekend events." />
   <meta name="theme-color" content="#0E0B08" />
   <link rel="icon" href="icon.png" />
   <link rel="apple-touch-icon" href="icon.png" />
@@ -64,7 +64,7 @@
             <span class="numeral">8</span> distances.<br />
             Your <em>PB</em>.
           </h1>
-          <p class="hero-sub">Swipe left, swipe right to run. Race rivals from 100m to 10,000m, level up and climb the world rankings.</p>
+          <p class="hero-sub">Swipe left, swipe right to run. Race from 100m to 10,000m, climb the weekly League and take on real players every weekend.</p>
           <div class="hero-cta" id="download">
             <a class="app-badge" href="https://apps.apple.com/us/app/swipetrack/id6768320211" target="_blank" rel="noopener">
               <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" width="168" height="56" />
@@ -97,7 +97,7 @@
           <h3>Swipe</h3>
           <p>Swipe down on the left, then the right. Every swipe is a stride. Keep the rhythm and you go faster.</p>
           <div class="phone">
-            <img src="img/shots/race-hud.webp" width="600" height="1301" loading="lazy" alt="Mid-race on a green track: 4th of 5, 1:00.85 on the clock, 76m to go at 26.6 km/h" />
+            <img src="img/shots/race-hud.webp" width="600" height="1304" loading="lazy" alt="Mid-race in the Canyon Stadium: 2nd of 8 at 6.04 seconds, 50m to go at 35.1 km/h" />
           </div>
         </article>
         <article class="beat race">
@@ -105,7 +105,7 @@
           <h3>Race</h3>
           <p>READY, SET, GO, then the gun. Pace yourself against rivals. Go out too hard and stamina runs dry before the line.</p>
           <div class="phone">
-            <img src="img/shots/race-pack.webp" width="600" height="1301" loading="lazy" alt="Mid-race in a big stadium: 7th of 8 at 8.77 seconds, chasing the pack down a red track" />
+            <img src="img/shots/race-pack.webp" width="600" height="1304" loading="lazy" alt="The start of a 100m in the Canyon Stadium: 7th of 8 at 2.01 seconds, chasing the pack" />
           </div>
         </article>
         <article class="beat level">
@@ -113,7 +113,7 @@
           <h3>Level up</h3>
           <p>Every run trains Acceleration, Top speed, Stamina and Fatigue resistance. Up to level 100.</p>
           <div class="phone">
-            <img src="img/shots/level-up.webp" width="600" height="1301" loading="lazy" alt="Level-up screen: Fatigue resistance reaches level 10" />
+            <img src="img/shots/level-up.webp" width="600" height="1304" loading="lazy" alt="Race result: 1st in 11.48 and +1,734 XP towards Acceleration level 43" />
           </div>
         </article>
       </div>
@@ -126,7 +126,7 @@
       <div class="section-head reveal">
         <span class="eyebrow"><span class="dot"></span> Distances and stadiums</span>
         <h2><em style="color: var(--d-100)">100m</em> to <em style="color: var(--d-10000)">10,000m</em>.</h2>
-        <p>Eight races, each with its own level. Win to move up through nine stadiums, from a three-lane park to the huge eight-lane Desert Stadium.</p>
+        <p>Eight races, each with its own level. Win to move up through ten stadiums, from a three-lane park to the World Stadium under the lights.</p>
       </div>
       <div class="distances reveal-stagger">
         <div class="distance-chip d-100"><b>100m</b><span>Explosive sprint</span></div>
@@ -171,34 +171,43 @@
           <img src="img/stadiums/national.webp" width="800" height="800" loading="lazy" alt="National Stadium: a green infield and grey track inside a huge bowl of black and orange seats" />
           <figcaption><b>National</b><span>Levels 60–69 · 8 lanes</span></figcaption>
         </figure>
-        <figure class="stadium wide">
+        <figure class="stadium half">
           <img src="img/stadiums/desert.webp" width="800" height="800" loading="lazy" alt="Desert Stadium: a white track and green infield under a huge sand-coloured roof, with tiers of cream seats" />
-          <figcaption><span class="stadium-new">New</span><b>Desert</b><span>Levels 70–79 · 8 lanes</span></figcaption>
+          <figcaption><b>Desert</b><span>Levels 70–79 · 8 lanes</span></figcaption>
+        </figure>
+        <figure class="stadium half">
+          <img src="img/stadiums/world.webp" width="800" height="800" loading="lazy" alt="World Stadium at night: a purple track, red seats on three tiers and a glowing ring hanging under the open roof" />
+          <figcaption><span class="stadium-new">New</span><b>World</b><span>Levels 80–89 · 8 lanes</span></figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- RESULTS & RANKINGS -->
+  <!-- COMPETE -->
   <section id="rankings">
     <div class="container">
       <div class="split">
         <div class="split-copy reveal gold">
-          <span class="eyebrow"><span class="dot"></span> Results and rankings</span>
-          <h2>Beat your PB. <em>Race the world.</em></h2>
-          <p>Every finish shows your place, your time and your world rank. Each distance has its own global leaderboard.</p>
+          <span class="eyebrow"><span class="dot"></span> League, Seasons and events</span>
+          <h2>Every race <em>counts</em>.</h2>
+          <p>Every finish shows your world, national and Season rank, and earns points in this week's League.</p>
           <div class="stat-row">
             <div><b class="numeral">1st</b><span>Place</span></div>
-            <div><b class="numeral">12.44</b><span>New PB</span></div>
-            <div><b class="numeral">#3</b><span>World rank</span></div>
+            <div><b class="numeral">#37</b><span>World</span></div>
+            <div><b class="numeral">#3</b><span>National</span></div>
           </div>
+          <ul class="compete-list">
+            <li style="--accent: var(--d-1500)"><a href="blog/how-the-league-works/"><b>League</b><span>Every week. Three divisions. Move up or drop.</span><i aria-hidden="true">→</i></a></li>
+            <li style="--accent: var(--gold)"><a href="blog/how-seasons-work/"><b>Season</b><span>Fastest time on each distance. Top 8 race the Final.</span><i aria-hidden="true">→</i></a></li>
+            <li style="--accent: var(--d-400)"><a href="blog/how-race-events-work/"><b>Events</b><span>Weekend Opens and one-try Challenges against real runs.</span><i aria-hidden="true">→</i></a></li>
+          </ul>
         </div>
         <div class="split-phones reveal-stagger">
           <div class="phone" style="--accent: var(--gold)">
-            <img src="img/shots/result.webp" width="600" height="1301" loading="lazy" alt="Race result: 1st in 12.44 with a new PB and world rank #3" />
+            <img src="img/shots/result.webp" width="600" height="1304" loading="lazy" alt="Race result in the Coastal Stadium: 1st in 31:09.74 with a new PB, #37 in the world and #3 nationally" />
           </div>
-          <div class="phone" style="--accent: var(--d-400)">
-            <img src="img/shots/rankings.webp" width="600" height="1301" loading="lazy" alt="The 400m world rankings: a podium of the top three and the runners around you, with you in 8th" />
+          <div class="phone" style="--accent: var(--d-1500)">
+            <img src="img/shots/league-week.webp" width="600" height="1304" loading="lazy" alt="The League tab in week 1: 1st of 18 in Division 3 with 759 points and going up to Division 2" />
           </div>
         </div>
       </div>
@@ -223,7 +232,7 @@
         </div>
         <div class="split-phones reveal">
           <div class="phone">
-            <img src="img/shots/streak.webp" width="600" height="1301" loading="lazy" alt="A 31-day streak: every tier up to +80% XP done, +90% XP next on day 60 and double XP on day 100" />
+            <img src="img/shots/streak.webp" width="600" height="1304" loading="lazy" alt="A 23-day streak: every tier up to +70% XP done, +80% XP next on day 30 and double XP on day 100" />
           </div>
         </div>
       </div>
@@ -241,12 +250,12 @@
         <article class="feature-card" style="--accent: var(--brand)">
           <span class="feature-icon"><img src="img/icons/shirt.svg" alt="" /></span>
           <h3>Make your runner</h3>
-          <p>Pick your runner, choose any colour from the colour wheel for the shirt, shorts, shoes and hair, and set your skin tone.</p>
+          <p>Win TrackBits and spend them in the Shop on new tops, shorts and shoes. Any colour from the colour wheel.</p>
         </article>
         <article class="feature-card" style="--accent: var(--attr-topspeed)">
           <span class="feature-icon"><img src="img/icons/progress.svg" alt="" /></span>
-          <h3>See your progress</h3>
-          <p>Four attributes, a race level for every distance, and a PB for each one.</p>
+          <h3>Any screen, any way</h3>
+          <p>iPhone, iPad and Android. Hold it upright or turn it sideways: every screen has its own layout.</p>
         </article>
         <article class="feature-card" style="--accent: var(--gold)">
           <span class="feature-icon"><img src="img/icons/trophy.svg" alt="" /></span>
@@ -273,7 +282,7 @@
 
         <div class="faq-item">
           <button class="faq-q">What devices are supported?<span class="chev">+</span></button>
-          <div class="faq-a"><div class="faq-a-inner">SwipeTrack is on the <a href="https://apps.apple.com/us/app/swipetrack/id6768320211">App Store</a> for iPhone with iOS 15 or newer, and on <a href="https://play.google.com/store/apps/details?id=com.martinarusalu.swipetrack">Google Play</a> for Android 7.1 or newer.</div></div>
+          <div class="faq-a"><div class="faq-a-inner">SwipeTrack is on the <a href="https://apps.apple.com/us/app/swipetrack/id6768320211">App Store</a> for iPhone and iPad with iOS 15 or newer, and on <a href="https://play.google.com/store/apps/details?id=com.martinarusalu.swipetrack">Google Play</a> for Android 7.1 or newer.</div></div>
         </div>
 
         <div class="faq-item">
